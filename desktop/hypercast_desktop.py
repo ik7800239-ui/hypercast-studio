@@ -111,8 +111,6 @@ def main() -> int:
         s.set_enable_webrtc(True)
     s.set_enable_smooth_scrolling(False)
     s.set_enable_page_cache(False)
-    if hasattr(s, "set_hardware_acceleration_policy"):
-        s.set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.NEVER)
     vbox.pack_start(wv, True, True, 0)
 
     fs_state = {"fs": False}
