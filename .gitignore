@@ -1,6 +1,7 @@
 android/build/
 android/out/
 android/deps/
+desktop/pkg_stage/
 android/*.jks
 android/*.keystore
 android/*.idsig

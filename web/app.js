@@ -76,14 +76,14 @@
   // ── 2. Keymap Presets & State ──────────────────────────────────────────────
   const PRESETS = {
     fps: [
-      { id: "dpad", type: "dpad", label: "WASD", key: "WASD", x: 0.22, y: 0.74, size: 128, opacity: 82 },
-      { id: "aim", type: "aim", label: "AIM", key: "MOUSE", x: 0.70, y: 0.50, size: 138, opacity: 65 },
-      { id: "fire", type: "btn", label: "FIRE", key: "MouseLeft", x: 0.84, y: 0.72, size: 70, opacity: 88 },
-      { id: "scope", type: "btn", label: "SCOPE", key: "MouseRight", x: 0.86, y: 0.48, size: 58, opacity: 85 },
-      { id: "jump", type: "btn", label: "JUMP", key: "Space", x: 0.88, y: 0.85, size: 56, opacity: 85 },
-      { id: "crouch", type: "btn", label: "CROUCH", key: "KeyC", x: 0.73, y: 0.86, size: 52, opacity: 85 },
-      { id: "reload", type: "btn", label: "RELOAD", key: "KeyR", x: 0.62, y: 0.86, size: 50, opacity: 85 },
-      { id: "sprint", type: "btn", label: "RUN", key: "ShiftLeft", x: 0.22, y: 0.45, size: 48, opacity: 80 }
+      { id: "dpad", type: "dpad", label: "WASD", key: "WASD", x: 0.22, y: 0.74, size: 124, opacity: 82 },
+      { id: "aim", type: "aim", label: "AIM", key: "MOUSE", x: 0.67, y: 0.50, size: 132, opacity: 65 },
+      { id: "fire", type: "btn", label: "FIRE", key: "MouseLeft", x: 0.85, y: 0.68, size: 68, opacity: 88 },
+      { id: "scope", type: "btn", label: "SCOPE", key: "MouseRight", x: 0.86, y: 0.34, size: 54, opacity: 85 },
+      { id: "jump", type: "btn", label: "JUMP", key: "Space", x: 0.88, y: 0.85, size: 52, opacity: 85 },
+      { id: "crouch", type: "btn", label: "CROUCH", key: "KeyC", x: 0.71, y: 0.87, size: 50, opacity: 85 },
+      { id: "reload", type: "btn", label: "RELOAD", key: "KeyR", x: 0.53, y: 0.87, size: 48, opacity: 85 },
+      { id: "sprint", type: "btn", label: "RUN", key: "ShiftLeft", x: 0.22, y: 0.44, size: 48, opacity: 80 }
     ],
     moba: [
       { id: "dpad", type: "dpad", label: "WASD", key: "WASD", x: 0.22, y: 0.75, size: 130, opacity: 85 },
