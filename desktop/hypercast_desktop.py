@@ -99,6 +99,16 @@ def main() -> int:
     s = wv.get_settings()
     s.set_enable_javascript(True)
     s.set_enable_webgl(False)
+    if hasattr(s, "set_enable_media"):
+        s.set_enable_media(True)
+    if hasattr(s, "set_enable_mediasource"):
+        s.set_enable_mediasource(True)
+    if hasattr(s, "set_media_playback_requires_user_gesture"):
+        s.set_media_playback_requires_user_gesture(False)
+    if hasattr(s, "set_enable_media_stream"):
+        s.set_enable_media_stream(True)
+    if hasattr(s, "set_enable_webrtc"):
+        s.set_enable_webrtc(True)
     s.set_enable_smooth_scrolling(False)
     s.set_enable_page_cache(False)
     if hasattr(s, "set_hardware_acceleration_policy"):
