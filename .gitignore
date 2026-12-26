@@ -1,0 +1,11 @@
+android/build/
+android/out/
+android/deps/
+android/*.jks
+android/*.keystore
+android/*.idsig
+web/downloads/*.idsig
+*.pyc
+__pycache__/
+.env
+.vercel/

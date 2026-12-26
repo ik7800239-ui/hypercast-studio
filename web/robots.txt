@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hypercast-studio.vercel.app/sitemap.xml

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperCast Studio — Zero-Lag WebRTC Phone Gaming &amp; Keymapper</title>
+  <meta name="description" content="Stream your Android phone to PC browser at 1080p 60FPS over WebRTC with zero USB cables, Stealth Black Screen mode, and multi-touch keyboard + mouse FPS keymapping." />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="ads-config.js"></script>
+  <script defer src="ad-bridge.js"></script>
+</head>
+<body>
+  <!-- Fullscreen 60FPS GPU Shockwave & Neon Particle Engine -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cyber-Reactor Loading Screen Overlay -->
+  <div id="loader-overlay" class="loader-overlay hidden" role="status" aria-live="polite">
+    <div class="reactor-core">
+      <svg class="reactor-svg" viewBox="0 0 180 180">
+        <circle class="ring r-outer" cx="90" cy="90" r="78" />
+        <circle class="ring r-mid" cx="90" cy="90" r="58" />
+        <circle class="ring r-inner" cx="90" cy="90" r="38" />
+        <polygon class="reactor-prism" points="90,56 120,108 60,108" />
+      </svg>
+      <div class="reactor-code" id="loader-code-badge">------</div>
+    </div>
+    <h2 id="loader-title" class="loader-title">Synchronizing Quantum Link</h2>
+    <p id="loader-sub" class="loader-sub">Waiting for Firebase Pairing Handshake...</p>
+    <div class="stage-pills">
+      <span class="stage-pill active" id="st-pair">1. Pairing Code</span>
+      <span class="stage-pill" id="st-ice">2. P2P ICE Link</span>
+      <span class="stage-pill" id="st-stream">3. H.264 60FPS Lock</span>
+    </div>
+    <button id="btn-cancel-connect" class="btn ghost sm" type="button">Cancel</button>
+  </div>
+
+  <!-- Top Studio Header -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-glyph" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">HYPERCAST <span class="accent">STUDIO</span></div>
+        <div class="brand-tag">Open-Source WebRTC 1080p60 + Multi-Touch Keymapper</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div id="telemetry-strip" class="telemetry hidden">
+        <span class="t-chip" id="t-res">0x0</span>
+        <span class="t-chip" id="t-fps">0 FPS</span>
+        <span class="t-chip" id="t-ping">-- ms</span>
+        <span class="t-chip ok" id="t-mode">P2P LIVE</span>
+      </div>
+      <a class="btn glass" href="https://github.com/ik7800239-ui/hypercast-studio/releases/download/v1.0.0/HyperCast-Studio-v1.0.0.apk" download data-ad-safe="1">Download Android APK</a>
+      <button id="btn-open-demo" class="btn cyan-outline" type="button" data-ad-safe="1">Keymapper Demo</button>
+    </div>
+  </header>
+
+  <!-- Landing / Pairing Screen -->
+  <main id="connect-screen" class="connect-screen">
+    <section class="hero-card">
+      <div class="hero-badge">ZERO USB · 1080P 60FPS · MULTI-TOUCH UDP CHANNEL</div>
+      <h1 class="hero-title">Control Your Android At <span class="grad-txt">Native Gaming Speed</span></h1>
+      <p class="hero-desc">
+        Phone mein HyperCast APK khol kar permissions allow karo, milne wala <strong>6-digit code</strong> niche daalo — turant PC Keyboard + Mouse se 2–4 buttons ek saath khelo, chahe phone screen blackout par ho.
+      </p>
+
+      <form id="pair-form" class="pair-box" autocomplete="off">
+        <input
+          id="code-input"
+          class="code-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="7"
+          placeholder="000-000"
+          aria-label="6-digit pairing code"
+          required
+        />
+        <button id="btn-connect" class="btn reactor-btn" type="submit" data-ad-safe="1">
+          <span>STREAM &amp; PLAY</span>
+        </button>
+      </form>
+
+      <div class="quality-strip">
+        <label class="q-item">
+          <span>Resolution</span>
+          <select id="sel-res">
+            <option value="1080p" selected>1080p Full HD (Sharp)</option>
+            <option value="720p">720p Ultra-Fast</option>
+            <option value="native">Native Phone 1:1</option>
+          </select>
+        </label>
+        <label class="q-item">
+          <span>Target FPS</span>
+          <select id="sel-fps">
+            <option value="60" selected>60 FPS Smooth</option>
+            <option value="30">30 FPS Saver</option>
+          </select>
+        </label>
+        <label class="q-item">
+          <span>Bitrate</span>
+          <select id="sel-bitrate">
+            <option value="10000000" selected>10 Mbps Crystal</option>
+            <option value="6000000">6 Mbps Balanced</option>
+            <option value="3500000">3.5 Mbps Low Data</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="feature-grid">
+        <div class="f-card">
+          <h3>2–4 Simultaneous Keys</h3>
+          <p>WASD joystick hold + Space jump + Scope + Fire sab ek saath UDP DataChannel par.</p>
+        </div>
+        <div class="f-card">
+          <h3>F1 Mouse Aim Lock</h3>
+          <p>Pointer Lock FPS camera look (360° aim) + Left Click Fire / Right Click Scope.</p>
+        </div>
+        <div class="f-card">
+          <h3>Stealth Black Screen</h3>
+          <p>Phone display OLED blackout par battery bachaye, jabki PC par 1080p60 full screen chale.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Stream + Keymapper Arena -->
+  <section id="arena-screen" class="arena-screen hidden">
+    <aside class="control-rail">
+      <div class="rail-sec">
+        <div class="rail-title">AIM &amp; INPUT</div>
+        <button id="btn-fps-lock" class="btn primary full" type="button">FPS Mouse Lock (F1)</button>
+        <button id="btn-edit-map" class="btn glass full" type="button">Edit Keymap Layout</button>
+        <button id="btn-stealth" class="btn glass full" type="button">Toggle Phone Blackout</button>
+      </div>
+
+      <div class="rail-sec">
+        <div class="rail-title">KEYMAP PRESET</div>
+        <select id="sel-preset" class="select-dark full">
+          <option value="fps">FPS / BGMI / Free Fire</option>
+          <option value="moba">MOBA / Action RPG</option>
+          <option value="clean">Minimal / Direct Touch</option>
+        </select>
+        <div id="edit-palette" class="edit-palette hidden">
+          <button id="btn-add-key" class="btn sm accent-soft" type="button">+ Add Key Button</button>
+          <button id="btn-add-dpad" class="btn sm accent-soft" type="button">+ Add WASD D-Pad</button>
+          <button id="btn-add-aim" class="btn sm accent-soft" type="button">+ Add Aim Look Pad</button>
+          <button id="btn-reset-map" class="btn sm ghost" type="button">Reset Preset</button>
+        </div>
+      </div>
+
+      <div id="node-inspector" class="rail-sec hidden">
+        <div class="rail-title">SELECTED CONTROL</div>
+        <div class="insp-row">
+          <span>Bind Key:</span>
+          <button id="btn-rebind" class="btn sm cyan-outline" type="button">Space</button>
+        </div>
+        <label class="insp-col">
+          <span>Size: <b id="lbl-size">58px</b></span>
+          <input id="rng-size" type="range" min="36" max="170" value="58" />
+        </label>
+        <label class="insp-col">
+          <span>Opacity: <b id="lbl-opacity">85%</b></span>
+          <input id="rng-opacity" type="range" min="20" max="100" value="85" />
+        </label>
+        <button id="btn-del-node" class="btn sm danger full" type="button">Remove Control</button>
+      </div>
+
+      <div class="rail-sec">
+        <div class="rail-title">PHONE NAV &amp; VIDEO</div>
+        <div class="nav-trio">
+          <button class="btn sm glass" data-nav="back" type="button">Back</button>
+          <button class="btn sm glass" data-nav="home" type="button">Home</button>
+          <button class="btn sm glass" data-nav="recents" type="button">Apps</button>
+        </div>
+        <button id="btn-fullscreen" class="btn sm glass full" type="button">Fullscreen</button>
+        <button id="btn-disconnect" class="btn sm danger full" type="button">Disconnect</button>
+      </div>
+
+      <div class="rail-hint" id="arena-status">Press <strong>F1</strong> anytime to lock/unlock FPS mouse aim.</div>
+    </aside>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <div class="phone-viewport" id="phone-viewport">
+        <video id="remote-video" autoplay playsinline muted></video>
+        <canvas id="demo-canvas" class="demo-canvas hidden"></canvas>
+        <!-- Interactive HUD Keymap Layer -->
+        <div id="hud-overlay" class="hud-overlay"></div>
+        <!-- FPS Reticle Indicator -->
+        <div id="fps-crosshair" class="fps-crosshair hidden" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

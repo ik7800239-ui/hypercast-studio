@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperCast Studio</string>
+    <string name="accessibility_service_label">HyperCast Multi-Touch Game Engine</string>
+    <string name="accessibility_service_desc">Enables zero-lag simultaneous multi-touch, WASD joystick &amp; FPS mouse aim from your PC browser.</string>
+</resources>
